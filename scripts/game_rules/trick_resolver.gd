@@ -3,6 +3,7 @@ extends RefCounted
 
 ## Resolve uma vaza a partir do Ruleset. A UI não decide vencedor.
 
+const CASA_ORDER := ["8", "9", "10", "4", "5", "6", "7", "Q", "J", "K", "A", "2", "3"]
 const TRUCO_ORDER := ["8", "9", "10", "4", "5", "6", "7", "Q", "J", "K", "A", "2", "3"]
 const MINEIRO := [
 	{"rank": "4", "suit": "paus"},
@@ -11,12 +12,28 @@ const MINEIRO := [
 	{"rank": "7", "suit": "ouros"},
 ]
 
-static func rank_strength(rank: String, rules: Ruleset) -> int:
-	if rules.rank_order == "fodinha_truco":
-		return TRUCO_ORDER.find(rank)
-	return Card.RANKS.find(rank)
+static func rank_sequence(rules: Ruleset) -> Array:
+	if rules.rank_order == "casa" or rules.rank_order == "fodinha_truco":
+		return CASA_ORDER
+	return Card.RANKS
 
-static func next_rank(rank: String) -> String:
+static func rank_strength(rank: String, rules: Ruleset) -> int:
+	return rank_sequence(rules).find(rank)
+
+static func next_rank(rank: String, rules: Ruleset = null) -> String:
+	# Manilha como no truco: depois do 3 vem o 4. Com 52 cartas, 8, 9 e 10 seguem até o 4.
+	if rules != null and (rules.rank_order == "casa" or rules.rank_order == "fodinha_truco"):
+		var cycle := ["4", "5", "6", "7", "Q", "J", "K", "A", "2", "3"]
+		var cycle_index := cycle.find(rank)
+		if cycle_index >= 0:
+			return cycle[(cycle_index + 1) % cycle.size()]
+		if rank == "8":
+			return "9"
+		if rank == "9":
+			return "10"
+		if rank == "10":
+			return "4"
+		return ""
 	var index := Card.RANKS.find(rank)
 	if index < 0:
 		return ""
@@ -25,7 +42,7 @@ static func next_rank(rank: String) -> String:
 static func trump_suit_of(rules: Ruleset, vira: Card) -> String:
 	if rules.trump_mode == "fixed_suit":
 		return rules.trump_suit
-	if rules.needs_vira() and vira != null:
+	if rules.trump_mode == "vira" and vira != null:
 		return vira.suit
 	return ""
 
@@ -36,7 +53,9 @@ static func strength(card: Card, rules: Ruleset, vira: Card) -> int:
 	var base := rank_strength(card.rank, rules)
 	var trump := trump_suit_of(rules, vira)
 	if trump != "" and card.suit == trump:
-		return 100 + base
+		base = 100 + base
+	if rules.suit_hierarchy:
+		return base * 10 + _suit_strength(card.suit, rules)
 	return base
 
 static func resolve(plays: Array, rules: Ruleset, vira: Card = null) -> Dictionary:
@@ -97,10 +116,13 @@ static func _manilha_strength(card: Card, rules: Ruleset, vira: Card) -> int:
 				return MINEIRO.size() - i
 		return -1
 	if rules.manilha_mode == "paulista_vira" and vira != null:
-		if card.rank != next_rank(vira.rank):
+		if card.rank != next_rank(vira.rank, rules):
 			return -1
-		var suit_index := rules.suit_order.find(card.suit)
-		if suit_index < 0:
-			return 1
-		return rules.suit_order.size() - suit_index
+		return _suit_strength(card.suit, rules)
 	return -1
+
+static func _suit_strength(suit: String, rules: Ruleset) -> int:
+	var suit_index := rules.suit_order.find(suit)
+	if suit_index < 0:
+		return 0
+	return rules.suit_order.size() - suit_index

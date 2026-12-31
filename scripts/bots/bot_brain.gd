@@ -6,7 +6,7 @@ extends RefCounted
 static func choose_bid(table: MatchState, player_id: String) -> int:
 	var strong := 0
 	for card in table.hand_of(player_id):
-		if card.rank == "A" or card.rank == "K" or card.rank == "3":
+		if card.rank == "3" or card.rank == "2" or card.rank == "A":
 			strong += 1
 	var bid := clampi(strong, 0, 3)
 	if table.bid_refusal(player_id, bid) != "":

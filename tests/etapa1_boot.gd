@@ -109,6 +109,9 @@ func _open_rules_and_check() -> void:
 	var body := current_scene.find_child("RulesBody", true, false) as Label
 	_check(notice != null and notice.text.contains("Casa do Polaco"), "regras mostram o preset Casa do Polaco")
 	_check(body != null and body.text.contains("5 vidas") and body.text.contains("modalidade B"), "regras mostram vidas e penalidade padrão")
+	_check(notice != null and notice.text.contains("Foda-se"), "regras chamam o jogo de Foda-se")
+	_check(body != null and body.text.contains("15 segundos") and body.text.contains("manilha") and body.text.contains("direita"), "regras mostram força, manilha, tempo e quem abre")
+	_check(body != null and not body.text.contains("Fodinha") and notice != null and not notice.text.contains("Fodinha"), "regras não chamam o jogo de Fodinha")
 	var back := current_scene.find_child("BtnVoltar", true, false) as Button
 	_check(back != null, "Rules tem Voltar")
 	if back:
