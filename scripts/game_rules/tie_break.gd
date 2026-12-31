@@ -1,7 +1,7 @@
 class_name TieBreak
 extends RefCounted
 
-## Desempate entre cartas de mesma força. O padrão da casa é a primeira jogada.
+## Desempate entre cartas de mesma força. O padrão da casa é o naipe, depois a primeira jogada.
 
 static func winner_index(plays: Array, rules: Ruleset) -> int:
 	if plays.is_empty():

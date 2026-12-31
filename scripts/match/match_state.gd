@@ -25,6 +25,7 @@ var log: RoundLog = RoundLog.new()
 var clock: TurnClock = TurnClock.new()
 var seed_value: int = 1
 var started: bool = false
+var timeout_seq: int = 0
 
 func configure(new_rules: Ruleset) -> bool:
 	last_error = ""
@@ -83,13 +84,13 @@ func start(seed: int = 1) -> bool:
 func bid(player_id: String, value: int) -> bool:
 	last_error = ""
 	if phase != "apostar":
-		last_error = "Não é hora de apostar."
+		last_error = "Não é hora de palpitar."
 		return false
 	if player_id != current_player:
 		last_error = "Não é a vez desse jogador."
 		return false
 	if Elimination.is_eliminated(int(lives.get(player_id, 0))):
-		last_error = "Jogador eliminado não aposta."
+		last_error = "Jogador eliminado não palpita."
 		return false
 	var refusal := bid_refusal(player_id, value)
 	if refusal != "":
@@ -148,7 +149,7 @@ func expire_turn() -> bool:
 			fallback = 1
 		return bid(current_player, fallback)
 	if phase == "vazas":
-		var uid := BotBrain.choose_card(self, current_player)
+		var uid := _random_legal_uid(current_player)
 		if uid == "":
 			last_error = "Não há carta válida para o tempo esgotado."
 			return false
@@ -317,7 +318,17 @@ func _alive() -> Array[String]:
 func _opener() -> String:
 	if rules.start_order == "dealer_starts":
 		return dealer_id if _alive().has(dealer_id) else _next_alive(dealer_id)
+	# A ordem dos assentos segue para a direita de quem deu as cartas.
 	return _next_alive(dealer_id)
+
+func _random_legal_uid(player_id: String) -> String:
+	var legal := legal_uids(player_id)
+	if legal.is_empty():
+		return ""
+	timeout_seq += 1
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%d:%d:%d" % [seed_value, round_index, timeout_seq])
+	return legal[rng.randi_range(0, legal.size() - 1)]
 
 func _next_alive(player_id: String) -> String:
 	var alive := _alive()

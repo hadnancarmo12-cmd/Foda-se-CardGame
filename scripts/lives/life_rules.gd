@@ -1,7 +1,7 @@
 class_name LifeRules
 extends RefCounted
 
-## Penalidade da rodada. Acertar a aposta não tira vida.
+## Penalidade da rodada. Acertar o palpite não tira vida.
 
 static func loss(bid: int, tricks_won: int, mode: String) -> int:
 	var diff := absi(bid - tricks_won)
