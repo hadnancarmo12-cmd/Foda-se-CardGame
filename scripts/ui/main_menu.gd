@@ -52,59 +52,78 @@ func _build_host() -> void:
 	host.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	host.mouse_filter = MOUSE_FILTER_IGNORE
 	host.anchor_left = 0.0
-	host.anchor_top = 0.18
-	host.anchor_right = 0.38
+	host.anchor_top = 0.16
+	host.anchor_right = 0.46
 	host.anchor_bottom = 1.0
-	host.offset_left = 12
+	host.offset_left = 16
 	host.offset_right = -8
 	host.offset_bottom = -8
 	add_child(host)
 
 func _build_header() -> void:
-	var title := UiKit.label("FODA-SE CARD GAME", 42, true, Color(0.99, 0.86, 0.45))
+	var pad := UiKit.safe_pad()
+	var title := UiKit.label("FODA-SE CARD GAME", 44, true, Color(0.99, 0.86, 0.45))
 	title.name = "Title"
-	title.position = Vector2(36, 24)
-	title.size = Vector2(820, 56)
+	title.anchor_left = 0.0
+	title.anchor_right = 0.62
+	title.anchor_top = 0.0
+	title.anchor_bottom = 0.0
+	title.offset_left = pad.x
+	title.offset_top = pad.y
+	title.offset_right = -12
+	title.offset_bottom = pad.y + 72
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(title)
 	var chip := Button.new()
 	chip.name = "ProfileChip"
 	chip.text = Profile.display_name
 	chip.icon = Profile.avatar_texture()
 	chip.expand_icon = true
-	chip.custom_minimum_size = Vector2(280, 64)
 	chip.set_anchors_preset(PRESET_TOP_RIGHT)
-	chip.offset_left = -320
-	chip.offset_top = 20
-	chip.offset_right = -28
-	chip.offset_bottom = 84
+	chip.offset_left = -360
+	chip.offset_top = pad.y
+	chip.offset_right = -pad.z
+	chip.offset_bottom = pad.y + UiKit.TOUCH_HEIGHT
 	UiKit.style_button(chip, false)
 	chip.pressed.connect(func() -> void: Router.go("profile"))
 	add_child(chip)
 
 func _build_buttons() -> void:
-	var scroll := ScrollContainer.new()
-	scroll.name = "MenuScroll"
-	scroll.anchor_left = 1.0
-	scroll.anchor_right = 1.0
-	scroll.anchor_top = 0.0
-	scroll.anchor_bottom = 1.0
-	scroll.offset_left = -360
-	scroll.offset_right = -24
-	scroll.offset_top = 100
-	scroll.offset_bottom = -20
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var col := VBoxContainer.new()
-	col.name = "MenuButtons"
-	col.add_theme_constant_override("separation", 10)
-	col.size_flags_horizontal = SIZE_EXPAND_FILL
-	scroll.add_child(col)
-	for spec in BUTTONS:
-		var button := Button.new()
-		button.name = spec["node"]
-		button.text = spec["text"]
-		UiKit.style_button(button, spec["primary"])
-		var route: String = spec["route"]
-		var payload: String = spec["payload"]
-		button.pressed.connect(func() -> void: Router.go(route, payload))
-		col.add_child(button)
+	var pad := UiKit.safe_pad()
+	var panel := VBoxContainer.new()
+	panel.name = "MenuButtons"
+	panel.anchor_left = 0.50
+	panel.anchor_right = 1.0
+	panel.anchor_top = 0.0
+	panel.anchor_bottom = 1.0
+	panel.offset_left = 12
+	panel.offset_right = -pad.z
+	panel.offset_top = pad.y + UiKit.TOUCH_HEIGHT + 16
+	panel.offset_bottom = -pad.w
+	panel.add_theme_constant_override("separation", 12)
+	add_child(panel)
+	var primary: Dictionary = BUTTONS[0]
+	panel.add_child(_make_button(primary))
+	var grid := GridContainer.new()
+	grid.name = "MenuGrid"
+	grid.columns = 2
+	grid.size_flags_vertical = SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("v_separation", 12)
+	panel.add_child(grid)
+	for i in range(1, BUTTONS.size()):
+		var button := _make_button(BUTTONS[i])
+		button.size_flags_horizontal = SIZE_EXPAND_FILL
+		button.size_flags_vertical = SIZE_EXPAND_FILL
+		grid.add_child(button)
+
+func _make_button(spec: Dictionary) -> Button:
+	var button := Button.new()
+	button.name = spec["node"]
+	button.text = spec["text"]
+	button.size_flags_horizontal = SIZE_EXPAND_FILL
+	UiKit.style_button(button, spec["primary"])
+	var route: String = spec["route"]
+	var payload: String = spec["payload"]
+	button.pressed.connect(func() -> void: Router.go(route, payload))
+	return button

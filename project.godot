@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="FODA-SE CARD GAME"
-config/description="Jogo de cartas inspirado em Fodinha. Etapa 1: menu, regras, configurações e perfil local."
+config/description="Jogo de cartas para celular, em paisagem, inspirado em Fodinha. Etapa 1: menu, regras, configurações e perfil local."
 run/main_scene="res://scenes/boot/boot.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.png"
@@ -28,6 +28,10 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 

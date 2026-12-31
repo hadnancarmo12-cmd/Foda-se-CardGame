@@ -17,20 +17,43 @@ func _ready() -> void:
 	add_child(shade)
 
 func add_back_button() -> Button:
+	var pad := UiKit.safe_pad()
 	var back := Button.new()
 	back.name = "BtnVoltar"
 	back.text = "VOLTAR"
 	UiKit.style_button(back, false)
-	back.custom_minimum_size = Vector2(200, 52)
-	back.position = Vector2(36, 28)
+	back.set_anchors_preset(PRESET_TOP_LEFT)
+	back.offset_left = pad.x
+	back.offset_top = pad.y
+	back.offset_right = pad.x + 240
+	back.offset_bottom = pad.y + UiKit.TOUCH_HEIGHT
 	back.pressed.connect(func() -> void: Router.go("menu"))
 	add_child(back)
 	return back
 
 func add_title(text: String) -> Label:
-	var title := UiKit.label(text, 40, true, Color(0.99, 0.86, 0.45))
+	var pad := UiKit.safe_pad()
+	var title := UiKit.label(text, 42, true, Color(0.99, 0.86, 0.45))
 	title.name = "ScreenTitle"
-	title.position = Vector2(260, 28)
-	title.size = Vector2(1400, 56)
+	title.anchor_left = 0.0
+	title.anchor_right = 1.0
+	title.anchor_top = 0.0
+	title.anchor_bottom = 0.0
+	title.offset_left = pad.x + 260
+	title.offset_top = pad.y
+	title.offset_right = -pad.z
+	title.offset_bottom = pad.y + UiKit.TOUCH_HEIGHT
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(title)
 	return title
+
+func add_body_panel() -> PanelContainer:
+	var pad := UiKit.safe_pad()
+	var panel := UiKit.panel()
+	panel.set_anchors_preset(PRESET_FULL_RECT)
+	panel.offset_left = pad.x
+	panel.offset_top = pad.y + UiKit.TOUCH_HEIGHT + 20
+	panel.offset_right = -pad.z
+	panel.offset_bottom = -pad.w
+	add_child(panel)
+	return panel

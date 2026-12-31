@@ -37,12 +37,16 @@ func _ready() -> void:
 	add_title(str(info["title"]))
 	var panel := UiKit.panel()
 	panel.name = "PendingPanel"
-	panel.set_anchors_preset(PRESET_CENTER)
-	panel.offset_left = -460
-	panel.offset_right = 460
-	panel.offset_top = -140
-	panel.offset_bottom = 140
+	panel.anchor_left = 0.10
+	panel.anchor_right = 0.90
+	panel.anchor_top = 0.32
+	panel.anchor_bottom = 0.72
+	panel.offset_left = 0
+	panel.offset_right = 0
+	panel.offset_top = 0
+	panel.offset_bottom = 0
 	add_child(panel)
-	var body := UiKit.label(str(info["body"]), 24)
+	var body := UiKit.label(str(info["body"]), 30)
 	body.name = "PendingBody"
+	body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	panel.add_child(body)
