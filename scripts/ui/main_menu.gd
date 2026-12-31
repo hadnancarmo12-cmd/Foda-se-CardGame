@@ -58,6 +58,7 @@ func _build_host() -> void:
 	host.offset_left = 16
 	host.offset_right = -8
 	host.offset_bottom = -8
+	Outline2D.apply(host, 4.0)
 	add_child(host)
 
 func _build_header() -> void:
