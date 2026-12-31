@@ -1,18 +1,41 @@
 class_name UiKit
 extends RefCounted
 
-const FONT_REG := "res://assets/ui/fonts/DejaVuSans.ttf"
-const FONT_BOLD := "res://assets/ui/fonts/DejaVuSans-Bold.ttf"
+const FONT_PATH := "res://assets/ui/fonts/Fredoka.ttf"
+const THEME_PATH := "res://assets/ui/casa_theme.tres"
 ## Altura mínima de toque no viewport 1920×1080. Em celular paisagem isso fica acima de 48 dp.
 const TOUCH_HEIGHT := 96.0
 const TOUCH_HEIGHT_PRIMARY := 112.0
+const CREAM := Color("f4e7d0")
+const LAMP := Color("e8b84a")
+const WOOD := Color("3a2a22")
+const LIFE := Color("c23b3b")
 
-static func font(bold: bool = false) -> FontFile:
-	return load(FONT_BOLD if bold else FONT_REG)
+static var _theme: Theme
+static var _regular: FontVariation
+static var _bold: FontVariation
 
-static func label(text: String, size: int, bold: bool = false, color: Color = Color(0.96, 0.9, 0.78)) -> Label:
+static func theme() -> Theme:
+	if _theme == null:
+		_theme = load(THEME_PATH)
+	return _theme
+
+static func font(bold: bool = false) -> Font:
+	if _regular == null:
+		_regular = _fredoka(480)
+		_bold = _fredoka(700)
+	return _bold if bold else _regular
+
+static func _fredoka(weight: int) -> FontVariation:
+	var face := FontVariation.new()
+	face.base_font = load(FONT_PATH)
+	face.variation_opentype = {"wght": weight, "wdth": 100}
+	return face
+
+static func label(text: String, size: int, bold: bool = false, color: Color = CREAM) -> Label:
 	var node := Label.new()
 	node.text = text
+	node.theme = theme()
 	node.add_theme_font_override("font", font(bold))
 	node.add_theme_font_size_override("font_size", size)
 	node.add_theme_color_override("font_color", color)
@@ -22,16 +45,7 @@ static func label(text: String, size: int, bold: bool = false, color: Color = Co
 
 static func panel() -> PanelContainer:
 	var panel_node := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.08, 0.05, 0.03, 0.82)
-	style.border_color = Color(0.72, 0.52, 0.22, 0.9)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
-	style.content_margin_left = 22
-	style.content_margin_right = 22
-	style.content_margin_top = 18
-	style.content_margin_bottom = 18
-	panel_node.add_theme_stylebox_override("panel", style)
+	panel_node.theme = theme()
 	return panel_node
 
 ## Margens extras para recorte de câmera em paisagem. No desktop a área segura coincide com a janela.
@@ -52,31 +66,13 @@ static func safe_pad() -> Vector4:
 
 static func style_button(button: Button, primary: bool = false) -> void:
 	var height := TOUCH_HEIGHT_PRIMARY if primary else TOUCH_HEIGHT
+	button.theme = theme()
+	button.theme_type_variation = "PrimaryButton" if primary else ""
 	button.custom_minimum_size = Vector2(280, height)
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.62, 0.28, 0.08, 0.95) if primary else Color(0.16, 0.1, 0.06, 0.92)
-	normal.border_color = Color(0.95, 0.78, 0.38, 1) if primary else Color(0.7, 0.52, 0.24, 0.9)
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(14)
-	normal.content_margin_left = 18
-	normal.content_margin_right = 18
-	normal.content_margin_top = 10
-	normal.content_margin_bottom = 10
-	var hover := normal.duplicate()
-	hover.bg_color = Color(0.7, 0.34, 0.1, 1) if primary else Color(0.22, 0.14, 0.07, 0.96)
-	var pressed := normal.duplicate()
-	pressed.bg_color = Color(0.42, 0.18, 0.05, 1) if primary else Color(0.1, 0.06, 0.04, 1)
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("focus", hover)
 	button.add_theme_font_override("font", font(true))
 	button.add_theme_font_size_override("font_size", 30 if primary else 26)
-	button.add_theme_color_override("font_color", Color(1, 0.95, 0.82))
-	button.add_theme_color_override("font_hover_color", Color(1, 0.98, 0.9))
-	button.add_theme_color_override("font_pressed_color", Color(1, 0.9, 0.7))
 	button.pivot_offset = Vector2(button.custom_minimum_size.x * 0.5, height * 0.5)
 	# Feedback de toque: afunda no pressionar. Sem aumento por hover de mouse.
 	button.button_down.connect(func() -> void:
@@ -90,14 +86,16 @@ static func style_button(button: Button, primary: bool = false) -> void:
 	)
 
 static func style_slider(slider: HSlider) -> void:
+	slider.theme = theme()
 	slider.custom_minimum_size = Vector2(420, TOUCH_HEIGHT)
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.scrollable = false
 
 static func style_check(check: CheckButton) -> void:
+	check.theme = theme()
 	check.custom_minimum_size = Vector2(360, TOUCH_HEIGHT)
 	check.add_theme_font_override("font", font(true))
 	check.add_theme_font_size_override("font_size", 28)
-	check.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78))
-	check.add_theme_color_override("font_pressed_color", Color(1, 0.95, 0.82))
-	check.add_theme_color_override("font_hover_color", Color(1, 0.98, 0.9))
+	check.add_theme_color_override("font_color", CREAM)
+	check.add_theme_color_override("font_pressed_color", LAMP)
+	check.add_theme_color_override("font_hover_color", LAMP)

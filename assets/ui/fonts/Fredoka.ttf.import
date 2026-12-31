@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cuxqs200ie47p"
-path="res://.godot/imported/DejaVuSans.ttf-a0ffb87d4ae00a42fd7fa8461b43b7b1.fontdata"
+uid="uid://dlkvilr8fudu5"
+path="res://.godot/imported/Fredoka.ttf-29ac4e6d00f5226701591d83235b3357.fontdata"
 
 [deps]
 
-source_file="res://assets/ui/fonts/DejaVuSans.ttf"
-dest_files=["res://.godot/imported/DejaVuSans.ttf-a0ffb87d4ae00a42fd7fa8461b43b7b1.fontdata"]
+source_file="res://assets/ui/fonts/Fredoka.ttf"
+dest_files=["res://.godot/imported/Fredoka.ttf-29ac4e6d00f5226701591d83235b3357.fontdata"]
 
 [params]
 

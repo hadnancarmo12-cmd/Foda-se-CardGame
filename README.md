@@ -12,6 +12,20 @@ godot --path .
 
 O projeto usa o renderer Compatibility, orientação horizontal e layout pensado para toque: botões altos, âncoras e leitura em 16:9 (1920×1080) e em recorte largo de celular (2340×1080). O mouse do desktop só emula o toque.
 
+O visual da casa usa ThemeGen com a paleta amarelo sujo, madeira e vermelho de vida, a fonte Fredoka e um contorno 2D no Anão Polaco e nos avatares. Não há kit Kenney neste recorte.
+
+## Créditos
+
+- ThemeGen, Inspiaaa, licença MIT. Texto em `addons/theme_gen/LICENSE.md`.
+- Fredoka, SIL Open Font License 1.1. Texto em `assets/ui/fonts/OFL.txt`.
+- 2D outline shader, Julian Vos, licença MIT. Texto em `addons/outline_2d/LICENSE`.
+
+Para gerar de novo o tema:
+
+```bash
+godot --headless --path . --script res://tools/generate_casa_theme.gd
+```
+
 ## Testar
 
 ```bash
