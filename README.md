@@ -1,6 +1,6 @@
 # FODA-SE CARD GAME
 
-Jogo de cartas em Godot 4.8, inspirado em Fodinha. As plataformas principais são Android e iOS, sempre em paisagem. PC é secundário. Esta entrega é a **Etapa 2**: o menu da Etapa 1 continua igual, e a lógica de baralho já distribui 3 cartas, com mãos secretas. Ainda não há partida jogável, salas online nem bots.
+Jogo de cartas em Godot 4.8, inspirado em Fodinha. As plataformas principais são Android e iOS, sempre em paisagem. PC é secundário. Esta entrega é a **Etapa 3**: o menu e o baralho continuam, e a partida local já corre em lógica, com apostas, vazas, vidas e eliminação. Ainda não há mesa visual nem salas online.
 
 ## Abrir
 
@@ -20,9 +20,10 @@ godot --headless --path . --script res://tests/etapa1_boot.gd
 godot --headless --path . --script res://tests/etapa1_persist.gd
 godot --headless --path . --script res://tests/etapa1_mobile.gd
 godot --headless --path . --script res://tests/etapa2_cards.gd
+godot --headless --path . --script res://tests/etapa3_rules.gd
 ```
 
-O primeiro comando só sobe o projeto. O segundo percorre o boot, os nove botões, Voltar, Regras, Configurações e Perfil, e grava valores de teste em `user://`. O terceiro processo relê esses valores e confirma que sobreviveram ao reinício. O quarto confere alvos de toque e se o menu cabe em 1920×1080 e 2340×1080. O quinto testa baralho de 52 e 104, lotação, três cartas por jogador, identificadores únicos e mãos secretas.
+O primeiro comando só sobe o projeto. O segundo percorre o boot, os nove botões, Voltar, Regras, Configurações e Perfil, e grava valores de teste em `user://`. O terceiro processo relê esses valores e confirma que sobreviveram ao reinício. O quarto confere alvos de toque e se o menu cabe em 1920×1080 e 2340×1080. O quinto testa baralho de 52 e 104, lotação, três cartas por jogador, identificadores únicos e mãos secretas. O sexto testa apostas, turnos, vazas, vidas, eliminação e o último sobrevivente.
 
 Captura visual, com display disponível:
 
