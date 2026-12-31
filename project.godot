@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="FODA-SE CARD GAME"
+config/description="Jogo de cartas inspirado em Fodinha. Etapa 1: menu, regras, configurações e perfil local."
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.09, 0.06, 0.04, 1)
+
+[autoload]
+
+Settings="*res://scripts/app/settings_store.gd"
+Profile="*res://scripts/app/profile_store.gd"
+Router="*res://scripts/app/scene_router.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"

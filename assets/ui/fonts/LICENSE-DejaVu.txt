@@ -1,0 +1,3 @@
+As fontes DejaVuSans.ttf e DejaVuSans-Bold.ttf vêm do projeto DejaVu Fonts,
+derivado de Bitstream Vera. A licença permite uso, cópia e redistribuição.
+Texto completo: https://dejavu-fonts.github.io/License.html
