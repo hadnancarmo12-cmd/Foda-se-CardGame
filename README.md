@@ -1,6 +1,6 @@
 # FODA-SE CARD GAME
 
-Jogo de cartas em Godot 4.8, inspirado em Fodinha. As plataformas principais são Android e iOS, sempre em paisagem. PC é secundário. Esta entrega é a **Etapa 1**: o aplicativo abre no menu da casa do Anão Polaco, navega pelas telas e grava configurações e perfil neste aparelho. Ainda não há partida de cartas, salas online nem bots.
+Jogo de cartas em Godot 4.8, inspirado em Fodinha. As plataformas principais são Android e iOS, sempre em paisagem. PC é secundário. Esta entrega é a **Etapa 2**: o menu da Etapa 1 continua igual, e a lógica de baralho já distribui 3 cartas, com mãos secretas. Ainda não há partida jogável, salas online nem bots.
 
 ## Abrir
 
@@ -12,16 +12,17 @@ godot --path .
 
 O projeto usa o renderer Compatibility, orientação horizontal e layout pensado para toque: botões altos, âncoras e leitura em 16:9 (1920×1080) e em recorte largo de celular (2340×1080). O mouse do desktop só emula o toque.
 
-## Testar a Etapa 1
+## Testar
 
 ```bash
 godot --headless --path . --quit
 godot --headless --path . --script res://tests/etapa1_boot.gd
 godot --headless --path . --script res://tests/etapa1_persist.gd
 godot --headless --path . --script res://tests/etapa1_mobile.gd
+godot --headless --path . --script res://tests/etapa2_cards.gd
 ```
 
-O primeiro comando só sobe o projeto. O segundo percorre o boot, os nove botões, Voltar, Regras, Configurações e Perfil, e grava valores de teste em `user://`. O terceiro processo relê esses valores e confirma que sobreviveram ao reinício. O quarto confere alvos de toque e se o menu cabe em 1920×1080 e 2340×1080.
+O primeiro comando só sobe o projeto. O segundo percorre o boot, os nove botões, Voltar, Regras, Configurações e Perfil, e grava valores de teste em `user://`. O terceiro processo relê esses valores e confirma que sobreviveram ao reinício. O quarto confere alvos de toque e se o menu cabe em 1920×1080 e 2340×1080. O quinto testa baralho de 52 e 104, lotação, três cartas por jogador, identificadores únicos e mãos secretas.
 
 Captura visual, com display disponível:
 
